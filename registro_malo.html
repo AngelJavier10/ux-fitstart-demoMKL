@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStart - Registro (Versión A)</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        .container { max-width: 500px; margin: 0 auto; background: white; padding: 40px; border: 1px solid #ccc; }
+        h1 { color: #d9534f; text-align: center; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #999; box-sizing: border-box; }
+        small { color: #666; font-size: 0.8em; }
+        button { width: 100%; padding: 15px; background: #d9534f; color: white; border: none; font-size: 1.2em; margin-top: 30px; cursor: pointer; }
+        button:hover { background: #c9302c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>REGISTRO FITSTART</h1>
+    <p>Complete todos los campos obligatorios para crear su cuenta.</p>
+    
+    <form onsubmit="validarFormulario(event)">
+        <label>Nombre Completo:</label>
+        <input type="text" id="nombre">
+
+        <label>Correo Electrónico:</label>
+        <input type="text" id="email">
+
+        <label>Contraseña:</label>
+        <input type="password" id="password">
+
+        <label>Peso Actual (kg):</label>
+        <input type="number" id="peso">
+
+        <label>Altura (cm):</label>
+        <input type="number" id="altura">
+
+        <hr style="margin-top:20px;">
+        <label style="color:red;">DATOS DE PAGO (OBLIGATORIO)</label>
+        <small>Necesitamos su tarjeta antes de empezar.</small>
+        
+        <label>Número de Tarjeta:</label>
+        <input type="number" id="tarjeta" placeholder="XXXX-XXXX-XXXX-XXXX">
+
+        <label>CVV:</label>
+        <input type="number" id="cvv" placeholder="123">
+
+        <label>Fecha Vencimiento:</label>
+        <input type="text" placeholder="MM/AA">
+
+        <button type="submit">ENVIAR REGISTRO</button>
+    </form>
+</div>
+
+<script>
+    function validarFormulario(e) {
+        e.preventDefault();
+        let email = document.getElementById('email').value;
+        let tarjeta = document.getElementById('tarjeta').value;
+
+        
+        if(email === "" || tarjeta === "") {
+            alert("¡ERROR CRÍTICO! \nFaltan datos obligatorios. \nRevise el formulario completo nuevamente.");
+        } else if (!email.includes('@')) {
+            alert("El correo no es válido.");
+        } else {
+            alert("Enviando datos... (Simulado)");
+        }
+    }
+</script>
+
+</body>
+</html>

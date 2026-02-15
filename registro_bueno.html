@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStart - Registro Optimizado</title>
+    <style>
+        
+        :root { --primary: #00C853; --text: #333; --bg: #e8f5e9; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        
+        .card { background: white; width: 100%; max-width: 400px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); overflow: hidden; padding: 20px; }
+        
+        
+        .progress-container { background: #eee; height: 6px; width: 100%; margin-bottom: 20px; border-radius: 3px; }
+        .progress-bar { height: 100%; background: var(--primary); width: 33%; transition: width 0.4s ease; border-radius: 3px; }
+        
+        
+        .step { display: none; animation: fadeIn 0.5s; }
+        .step.active { display: block; }
+        
+        h2 { color: var(--text); margin-top: 0; }
+        p { color: #666; font-size: 0.9rem; margin-bottom: 20px; }
+        
+        label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; color: #555; }
+        input { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; margin-bottom: 5px; font-size: 1rem; box-sizing: border-box; transition: 0.3s; }
+        
+        
+        input:focus { outline: none; border-color: var(--primary); }
+        input.valid { border-color: var(--primary); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300C853'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 20px; }
+        input.invalid { border-color: #ff5252; }
+        
+        .error-msg { color: #ff5252; font-size: 0.8rem; height: 18px; margin-bottom: 10px; }
+
+        
+        .btn-group { display: flex; justify-content: space-between; margin-top: 20px; }
+        button { padding: 12px 24px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .btn-next { background: var(--primary); color: white; width: 100%; }
+        .btn-next:hover { background: #009624; }
+        .btn-back { background: transparent; color: #777; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <form id="registroForm">
+        <div class="step active" id="step1">
+            <h2>Crea tu cuenta</h2>
+            <p>Empieza tu transformación hoy.</p>
+            
+            <label>Correo Electrónico</label>
+            <input type="email" id="email" placeholder="ejemplo@correo.com" onkeyup="validarEmail()">
+            <div class="error-msg" id="msgEmail"></div>
+
+            <label>Contraseña</label>
+            <input type="password" id="pass" placeholder="Mínimo 6 caracteres" onkeyup="validarPass()">
+            <div class="error-msg" id="msgPass"></div>
+
+            <button type="button" class="btn-next" onclick="siguientePaso(2)">Continuar</button>
+        </div>
+
+        <div class="step" id="step2">
+            <h2>Sobre ti</h2>
+            <p>Para personalizar tu plan.</p>
+            
+            <label>Nombre de Usuario</label>
+            <input type="text" placeholder="¿Cómo te llamamos?">
+            <div class="error-msg"></div>
+
+            <label>Meta Principal</label>
+            <select style="width:100%; padding:10px; border-radius:8px; border:2px solid #ddd; margin-bottom:20px;">
+                <option>Perder Peso</option>
+                <option>Ganar Músculo</option>
+                <option>Mantenerme Saludable</option>
+            </select>
+
+            <div class="btn-group">
+                <button type="button" class="btn-back" onclick="siguientePaso(1)">Atrás</button>
+                <button type="button" class="btn-next" onclick="siguientePaso(3)">Continuar</button>
+            </div>
+        </div>
+
+        <div class="step" id="step3">
+            <h2>¡Todo listo!</h2>
+            <p>Prueba Premium gratis por 7 días. No necesitas tarjeta de crédito ahora.</p>
+            
+            <div style="text-align:center; margin: 30px 0;">
+                <span style="font-size: 3rem;">🎉</span>
+            </div>
+
+            <button type="button" class="btn-next" onclick="finalizar()">Crear Cuenta</button>
+            <button type="button" class="btn-back" onclick="siguientePaso(2)" style="width:100%; margin-top:10px;">Atrás</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    let pasoActual = 1;
+
+    function siguientePaso(paso) {
+        if(paso === 2 && !document.getElementById('email').classList.contains('valid')) {
+            document.getElementById('msgEmail').innerText = "Debes ingresar un correo válido";
+            return;
+        }
+
+        pasoActual = paso;
+        actualizarUI();
+    }
+
+    function actualizarUI() {
+        
+        document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+        
+        document.getElementById(`step${pasoActual}`).classList.add('active');
+        
+        
+        let progreso = pasoActual === 1 ? '33%' : pasoActual === 2 ? '66%' : '100%';
+        document.getElementById('progressBar').style.width = progreso;
+    }
+
+    
+    function validarEmail() {
+        const input = document.getElementById('email');
+        const msg = document.getElementById('msgEmail');
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (regex.test(input.value)) {
+            input.classList.add('valid');
+            input.classList.remove('invalid');
+            msg.innerText = "";
+        } else {
+            input.classList.remove('valid');
+            input.classList.add('invalid');
+            msg.innerText = "Correo inválido";
+        }
+    }
+
+    function validarPass() {
+        const input = document.getElementById('pass');
+        const msg = document.getElementById('msgPass');
+        
+        if (input.value.length >= 6) {
+            input.classList.add('valid');
+            input.classList.remove('invalid');
+            msg.innerText = "";
+        } else {
+            input.classList.remove('valid');
+            input.classList.add('invalid');
+            msg.innerText = "La contraseña es muy corta";
+        }
+    }
+
+    function finalizar() {
+        alert("¡Éxito! Usuario registrado en la base de datos.");
+    }
+</script>
+
+</body>
+</html>
